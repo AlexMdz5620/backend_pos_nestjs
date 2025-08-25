@@ -1,4 +1,4 @@
-import { Product } from 'src/products/entities/product.entity';
+import { Product } from '../../products/entities/product.entity';
 import {
   Column,
   Entity,
@@ -11,6 +11,12 @@ import {
 export class Transaction {
   @PrimaryGeneratedColumn()
   id: number;
+
+  @Column({ type: 'varchar', length: 30, nullable: true })
+  coupon: string;
+
+  @Column({ type: 'float', nullable: true })
+  discount: number;
 
   @Column('decimal')
   total: number;

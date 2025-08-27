@@ -27,6 +27,7 @@ export class CategoriesService {
 
     if (products === 'true') {
       options.relations = { products: true };
+      options.order = { products: { id: 'DESC' } };
     }
 
     const category = await this.categoryRepository.findOne(options);
@@ -45,6 +46,6 @@ export class CategoriesService {
   async remove(id: number) {
     const category = await this.findOne(id);
     await this.categoryRepository.remove(category);
-    return 'Categoría Eliminada';
+    return { message: 'Categoría Eliminada' };
   }
 }

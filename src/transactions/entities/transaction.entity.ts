@@ -15,7 +15,7 @@ export class Transaction {
   @Column({ type: 'varchar', length: 30, nullable: true })
   coupon: string;
 
-  @Column({ type: 'float', nullable: true })
+  @Column({ type: 'float', default: 0 })
   discount: number;
 
   @Column('decimal')

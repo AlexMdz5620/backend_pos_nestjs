@@ -28,7 +28,7 @@ export class ProductsController {
   findAll(@Query() query: GetProductsQueryDto) {
     const category = query.category_id ? query.category_id : undefined;
     const take = query.take ? query.take : 10;
-    const skip = query.take ? query.take : 0;
+    const skip = query.skip ? query.skip : 0;
 
     return this.productsService.findAll(category, take, skip);
   }
